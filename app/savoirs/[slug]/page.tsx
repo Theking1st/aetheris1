@@ -5,9 +5,14 @@ export const dynamic = "force-dynamic";
 
 export default async function Resource({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const db = sql();
-  const rows = await db`select title, body, summary, contributor, published_on from resources where slug = ${slug} and published = true`;
-  const item = rows[0] as { title: string; body: string; summary: string; contributor: string; published_on: string } | undefined;
+  let item: { title: string; body: string; summary: string; contributor: string; published_on: string } | undefined;
+  try {
+    const db = sql();
+    const rows = await db`select title, body, summary, contributor, published_on from resources where slug = ${slug} and published = true`;
+    item = rows[0] as typeof item;
+  } catch {
+    notFound();
+  }
   if (!item) notFound();
   return (
     <main className="wrap" style={{ padding: "48px 20px", maxWidth: 760 }}>
