@@ -19,7 +19,7 @@ export default function Home() {
           <ul className="index">
             {POLES.map((p, i) => (
               <li key={p.slug}>
-                <span className={p.status === "Perspective" ? "meta gold" : "meta"}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={["meta tone-1", "meta tone-2", "meta tone-3", "meta tone-4"][i]}>{String(i + 1).padStart(2, "0")}</span>
                 <b>{p.status === "Perspective" ? "Commerce — perspective" : p.title}</b>
               </li>
             ))}
@@ -38,11 +38,14 @@ export default function Home() {
                   <img src={p.image} alt={p.alt} />
                   <div className="veil" />
                   <div className="cap">
-                    <p className="meta">{String(i + 1).padStart(2, "0")} · {p.status}</p>
+                    <p className={i === 3 ? "meta tone-4" : `meta tone-${i + 1}`}>{String(i + 1).padStart(2, "0")} · {p.status}</p>
                     <h3 style={{ fontSize: "1.5rem", marginTop: 4 }}>{p.title}</h3>
                   </div>
                 </div>
-                <p>{p.short}</p>
+                <div className="card-foot">
+                  <p>{p.short}</p>
+                  <span className="meta">Découvrir</span>
+                </div>
               </Link>
             ))}
           </div>
