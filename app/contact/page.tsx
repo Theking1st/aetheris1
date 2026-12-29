@@ -28,7 +28,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
     redirect("/contact?sent=1");
   }
   return (
-    <main className="wrap page" style={{ display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 40 }}>
+    <main className="wrap page split">
       <div>
         <p className="kicker">Contact</p>
         <h1>Dites ce que vous voulez construire.</h1>
@@ -58,7 +58,8 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
           <label className="field">Organisation, si besoin<input name="organization" autoComplete="organization" /></label>
           <label className="field">Message<textarea name="message" required minLength={10} rows={6} /></label>
           <div style={{ position: "absolute", left: "-9999px" }} aria-hidden>
-            <label>Site<input name="website" tabIndex={-1} autoComplete="off" /></div>
+            <label>Site<input name="website" tabIndex={-1} autoComplete="off" /></label>
+          </div>
           <button className="btn" type="submit">Envoyer</button>
         </form>
       )}
