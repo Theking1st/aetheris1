@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
-        <style>{".foot{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:32px;padding:48px 20px}.logo-lg{display:inline-block;width:176px;height:56px;overflow:hidden;border-radius:10px}.logo-lg img{display:block;width:229.17px;max-width:none;height:auto;margin:-86.17px 0 0 -26.58px}.foot a{display:inline-flex;align-items:center;gap:8px}@media(max-width:900px){.foot{grid-template-columns:1fr}}"}</style>
+        <style>{".foot{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:32px;padding:48px 20px}.foot a:not(.logo){display:inline-flex;align-items:center;gap:8px}@media(max-width:900px){.foot{grid-template-columns:1fr}}"}</style>
       </head>
       <body>
         <header className="wrap">
@@ -38,9 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer>
           <div className="wrap foot">
             <div>
-              <Link href="/" className="logo-lg" aria-label="AETHERIS">
-                <img src="/ae.jpeg" alt="AETHERIS" />
-              </Link>
+              <Link href="/" className="logo" aria-label="AETHERIS"><img src="/ae.jpeg" alt="AETHERIS" /></Link>
               <p style={{ color: "var(--muted)", maxWidth: 360, marginTop: 16 }}>
                 Holding multisectorielle. Quatre pôles : digital, BTP et ingénierie, systèmes intelligents, et une perspective de commerce.
               </p>
