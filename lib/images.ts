@@ -1,7 +1,3 @@
-export const IMAGES = {
-  mark: "/logo.svg",
-  digital: "/poles/digital.jpg",
-  btp: "/poles/btp.jpg",
-  systems: "/poles/systems.jpg",
-  commerce: "/poles/commerce.jpg",
+export const POLE_IMAGES: Record<string, string> = {
+  "digital-informatique": "data:image/jpeg;base64,PLACEHOLDER",
 };
