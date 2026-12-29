@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
+import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "AETHERIS — Holding multisectorielle",
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="wrap">
           <nav className="nav">
-            <Link href="/" className="logo"><img src="/logo.svg" alt="AETHERIS" /></Link>
+            <Link href="/" className="logo"><img src={IMAGES.mark} alt="AETHERIS" /></Link>
             <Link href="/a-propos">La holding</Link>
             <Link href="/poles">Nos pôles</Link>
             <Link href="/produits">Nos produits</Link>
