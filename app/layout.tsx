@@ -24,9 +24,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
-        <style>{".foot{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:32px;padding:48px 20px}.foot a:not(.logo){display:inline-flex;align-items:center;gap:8px}@media(max-width:900px){.foot{grid-template-columns:1fr}}"}</style>
+        <style>{".foot{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:32px;padding:48px 20px}.foot a:not(.logo):not(.logo-plain){display:inline-flex;align-items:center;gap:8px}.logo-plain{display:block;width:138px;height:44px;overflow:hidden;flex:none}.logo-plain img{width:179.7px;max-width:none;height:auto;margin:-67.7px 0 0 -20.8px;display:block;filter:url(#logo-cut)}@media(max-width:900px){.foot{grid-template-columns:1fr}}"}</style>
       </head>
       <body>
+        <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+          <filter id="logo-cut" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.35 1.35 1.35 0 -0.22" />
+          </filter>
+        </svg>
         <header className="wrap">
           <nav className="nav">
             <Link href="/" className="logo" aria-label="AETHERIS, accueil"><img src="/ae.jpeg" alt="AETHERIS" /></Link>
@@ -38,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer>
           <div className="wrap foot">
             <div>
-              <Link href="/" className="logo" aria-label="AETHERIS"><img src="/ae.jpeg" alt="AETHERIS" /></Link>
+              <Link href="/" className="logo-plain" aria-label="AETHERIS"><img src="/ae.jpeg" alt="AETHERIS" /></Link>
               <p style={{ color: "var(--muted)", maxWidth: 360, marginTop: 16 }}>
                 Holding multisectorielle. Quatre pôles : digital, BTP et ingénierie, systèmes intelligents, et une perspective de commerce.
               </p>
