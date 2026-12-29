@@ -1,12 +1,10 @@
-import { IMAGES } from "./images";
-
 export const POLES = [
   {
     slug: "digital-informatique",
     title: "Digital et informatique",
     short: "Logiciel, données et plateformes.",
     status: "Pôle",
-    image: IMAGES.digital,
+    image: "/poles/digital.jpg",
     alt: "Studio numérique — écrans, code et visualisations.",
     expertises: ["Développement web", "Développement mobile", "Intelligence artificielle", "Data Science", "Machine Learning", "Logiciel", "API et intégrations"],
     summary: "Pôle des activités numériques. Le développement web, l'intelligence artificielle ou la data science sont des expertises de ce pôle. Elles ne constituent pas, chacune, une branche de la holding.",
@@ -16,7 +14,7 @@ export const POLES = [
     title: "BTP et ingénierie",
     short: "Architecture, génie civil et études techniques.",
     status: "Pôle",
-    image: IMAGES.btp,
+    image: "/poles/btp.jpg",
     alt: "Espace de conception architecturale — plans et maquette.",
     expertises: ["Architecture", "Plans", "Modélisation", "Génie civil", "Études techniques", "Notes de calcul"],
     summary: "Pôle de la construction et de l'ingénierie. L'équipe compte des compétences en architecture et en génie civil. Les plans et notes ne sont publiés que lorsqu'ils sont fournis, avec leurs auteurs.",
@@ -26,7 +24,7 @@ export const POLES = [
     title: "Systèmes intelligents",
     short: "Objets, électronique et produits propres.",
     status: "Pôle",
-    image: IMAGES.systems,
+    image: "/poles/systems.jpg",
     alt: "Laboratoire de systèmes intelligents — électronique et prototypes.",
     expertises: ["IoT", "Domotique", "Automatisation", "Systèmes embarqués", "Électronique", "Dispositifs de sécurité"],
     summary: "Pôle du matériel intelligent. L'IoT, la domotique et les systèmes embarqués sont des expertises de ce pôle. C'est ici que sont développés les produits propres d'AETHERIS.",
@@ -36,7 +34,7 @@ export const POLES = [
     title: "Commerce et distribution",
     short: "Perspective de développement. Activité non ouverte.",
     status: "Perspective",
-    image: IMAGES.commerce,
+    image: "/poles/commerce.jpg",
     alt: "Environnement de distribution moderne — perspective.",
     expertises: ["Commerce", "Distribution"],
     summary: "Pôle envisagé, pas un service disponible. AETHERIS projette à terme des activités de commerce et de distribution, dont un projet de supermarché. Rien de cela n'est opérationnel.",
