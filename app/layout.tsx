@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="wrap">
           <nav className="nav">
-            <Link href="/" className="logo"><img src="/mark.jpeg" alt="AETHERIS" /></Link>
+            <Link href="/" className="logo"><img src="/logo.svg" alt="AETHERIS" /></Link>
             <Link href="/a-propos">La holding</Link>
             <Link href="/poles">Nos pôles</Link>
             <Link href="/produits">Nos produits</Link>
