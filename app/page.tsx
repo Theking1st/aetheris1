@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { POLES, PRODUCTS, PROJECTS } from "@/lib/data";
+import { COMPANY, POLES, PRODUCTS, PROJECTS, VALUES } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -53,31 +53,58 @@ export default function Home() {
           <div><h3>Produits</h3><p>Ce qu'AETHERIS développe pour elle-même.</p></div>
           <div><h3>Réalisations</h3><p>Ce qui a été conçu ou livré, et documenté.</p></div>
         </section>
+        <section className="split">
+          <h2 style={{ fontSize: "1.875rem" }}>L'entreprise</h2>
+          <div>
+            {COMPANY.story.split("\n\n").map((part) => (
+              <p key={part.slice(0, 24)} style={{ color: "var(--muted)", marginTop: 12 }}>{part}</p>
+            ))}
+            <Link href="/a-propos" style={{ display: "inline-block", marginTop: 16, fontSize: 14, textDecoration: "underline" }}>Mission, vision et équipe</Link>
+          </div>
+        </section>
         <section className="section">
           <h2 style={{ fontSize: "1.875rem" }}>Produits</h2>
           <p style={{ color: "var(--muted)", marginTop: 8 }}>Projets du pôle Systèmes intelligents. Aucun n'est en service.</p>
-          {PRODUCTS.map((item) => (
-            <div key={item.slug} className="row">
-              <p className="meta gold">{item.status}</p>
-              <div>
-                <h3 style={{ fontSize: "1.4rem" }}>{item.name}</h3>
-                <p style={{ color: "var(--muted)", margin: "6px 0 0" }}>{item.summary}</p>
-              </div>
-            </div>
-          ))}
+          <div className="poles">
+            {PRODUCTS.map((item) => (
+              <Link key={item.slug} href={`/produits/${item.slug}`} className="card" style={{ padding: 24 }}>
+                <p className="meta gold">{item.status}</p>
+                <h3 style={{ fontSize: "1.5rem", marginTop: 8 }}>{item.name}</h3>
+                <p style={{ padding: 0, marginTop: 12 }}>{item.summary}</p>
+              </Link>
+            ))}
+          </div>
         </section>
         <section className="section">
           <h2 style={{ fontSize: "1.875rem" }}>Réalisations</h2>
-          {PROJECTS.map((item) => (
-            <div key={item.slug} className="row">
-              <p className="meta">{item.category}</p>
-              <div>
-                <h3 style={{ fontSize: "1.4rem" }}>{item.name}</h3>
-                <p style={{ color: "var(--muted)", margin: "6px 0 0" }}>{item.summary}</p>
-                {item.url ? <a href={item.url} style={{ color: "var(--blue)", fontSize: 14 }}>assion-org.com</a> : null}
-              </div>
-            </div>
-          ))}
+          <div className="poles">
+            {PROJECTS.map((item) => (
+              <Link key={item.slug} href={`/realisations/${item.slug}`} className="card" style={{ padding: 24 }}>
+                <p className="meta">{item.category}</p>
+                <h3 style={{ fontSize: "1.5rem", marginTop: 8 }}>{item.name}</h3>
+                <p style={{ padding: 0, marginTop: 12 }}>{item.summary}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="split">
+          <h2 style={{ fontSize: "1.875rem" }}>Manière de travailler</h2>
+          <div>
+            <p style={{ color: "var(--muted)" }}>{COMPANY.approach}</p>
+            <ul className="values">
+              {VALUES.map((value) => (
+                <li key={value.title}><h3 style={{ fontSize: "1.25rem" }}>{value.title}</h3><p>{value.body}</p></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <section className="band">
+          <h2 style={{ fontSize: "2rem", maxWidth: "20ch" }}>Un projet, un produit, un partenariat.</h2>
+          <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: 560 }}>Écrivez-nous pour une collaboration, une prestation ou une simple prise de contact.</p>
+          <div className="actions">
+            <Link href="/contact" className="btn">Écrire</Link>
+            <Link href="/savoirs" className="ghost">Bibliothèque technique</Link>
+          </div>
         </section>
       </div>
     </main>
